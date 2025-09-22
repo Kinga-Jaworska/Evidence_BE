@@ -1,13 +1,32 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { TimeSlot } from 'src/time-slot/time-slot.entity';
+import { User } from 'src/users/user.entity';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
-@Entity()
+@Entity('tasks')
 export class Task {
   @PrimaryGeneratedColumn()
   id: number;
 
   @Column({ type: 'varchar', length: 255 })
-  name: string;
+  project_name: string;
 
   @Column({ type: 'varchar', length: 255 })
-  category: string;
+  description: string;
+
+  @Column()
+  user_id: number;
+
+  @OneToMany(() => TimeSlot, (time_slot) => time_slot.task)
+  time_slots: TimeSlot[];
+
+  @ManyToOne(() => User, (user) => user.tasks)
+  @JoinColumn({ name: 'user_id' })
+  user: User;
 }
